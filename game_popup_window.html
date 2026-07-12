@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .gameContainer{
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(231, 227, 119);
+        }
+        .gameBox{
+            width: 330px;
+            height: 230px;
+            background-color: #e6a055;
+            border-radius: 10px;
+            box-shadow: 0px 4px 4px rgb(54, 48, 35);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .gameTitle{
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            font-weight: 800;
+        }
+        .gameDescription{
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+        .playButton{
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #ded832;
+            background-color: #920f24;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            scale: 0.9;
+            transition: all 0.3s ease;
+        }
+        .playButton:hover{
+            background-color: #0056b3;
+            scale: 1;
+        }
+        .gameModal{
+            height: 100%;            
+            width: 100%;
+            background-color: rgba(109, 236, 40, 0.5);
+            position: fixed;
+            top:0;
+            pointer-events: none;
+            opacity: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .box{
+            height: 300px;
+            width: 300px;
+            z-index: 999;
+        }
+        .gameModal .box h1{
+            color: rgb(218, 32, 44);
+            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+        .gameModal .box button{
+            border: none;
+            padding: 5px;
+            background-color: rgb(239, 74, 88);
+            border-radius: 7px;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            width: 80px;
+            height: 30px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="gameModal">
+        <div class="box">
+            <h1>Win/Loss</h1>
+            <button>play Again</button>
+        </div>
+    </div>
+    <div class="gameContainer">
+        <div class="gameBox">
+            <div class="gameTitle">Pop game</div>
+            <div class="gameDescription">A fun and addictive game where you pop
+                <br>bubbles to score points. The more bubbles you pop,the higher your score
+            </div>
+            <button class="playButton">play Now</button>
+        </div>
+        
+    </div>
+    <script>
+        const playButton=document.querySelector(".playButton");
+        const gameModel=document.querySelector(".gameModal");
+        const playAgain=document.querySelector(".box button");
+        playButton.addEventListener("click",()=>{
+            gameModel.style.opacity=1;
+            gameModel.style.pointerEvents="all";
+        })
+        playAgain.addEventListener("click",()=>{
+            gameModel.style.opacity=0;
+            gameModel.style.pointerEvents="none";
+        })
+    </script>
+</body>
+</html>
